@@ -1,0 +1,147 @@
+﻿@model SymphonyLimitedE_project.Models.AboutUs
+
+@{
+    ViewData["Title"] = "About Us";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-12 text-center mb-5">
+                <h1>@Model.Title</h1>
+                <p class="lead">
+                    Building Careers Through Quality IT Certification Training
+                </p>
+            </div>
+
+        </div>
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+                <img src="~/website/assets/img/about1.png"
+                     class="img-fluid rounded shadow"
+                     alt="About Symphony Institute" />
+            </div>
+
+            <div class="col-lg-6">
+
+                <h3>Who We Are?</h3>
+
+                <p class="mt-3">
+                    @Model.Description
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr class="mt-5 mb-5" />
+
+        <div class="row">
+
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="text-primary">
+                            Our Mission
+                        </h3>
+
+                        <p class="mt-3">
+                            @Model.Mission
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h3 class="text-primary">
+                            Our Vision
+                        </h3>
+
+                        <p class="mt-3">
+                            @Model.Vision
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-5">
+
+            <div class="col-lg-12">
+
+                <h3 class="mb-4 text-center">
+                    Facilities & Services
+                </h3>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5>Networking & Software Courses</h5>
+                                <p>Professional certification courses in Networking, Java, SQL Server and Oracle.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5>Laboratory Facilities</h5>
+                                <p>Modern computer labs with extra practice sessions and faculty guidance.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5>Library & Study Material</h5>
+                                <p>Assignments, reference books and certification preparation materials.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5>Expert Faculty</h5>
+                                <p>24-hour faculty guidance for laboratory sessions and assignments.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5>Student Counselling</h5>
+                                <p>Performance analysis and improvement suggestions after examinations.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5>Multiple Branches</h5>
+                                <p>Symphony Institute has branches located at different places across the state.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

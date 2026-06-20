@@ -1,0 +1,85 @@
+﻿
+@{
+    ViewData["Title"] = "AddResult";
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+@model SymphonyLimitedE_project.Models.Result
+
+@{
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h3>Add Student Result</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label>Roll Number</label>
+                    <input asp-for="RollNumber" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Student Name</label>
+                    <input asp-for="StudentName" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Marks</label>
+                    <input asp-for="Marks" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Result Status</label>
+                    <select asp-for="ResultStatus" class="form-control">
+                        <option value="Pass">Pass</option>
+                        <option value="Fail">Fail</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Class Assigned</label>
+                    <select asp-for="ClassAssigned" class="form-control">
+                        <option value="Pending Admission">Pending Admission</option>
+                        <option value="With Basics">With Basics</option>
+                        <option value="Without Basics">Without Basics</option>
+                        <option value="Not Eligible">Not Eligible</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Course Fees</label>
+                    <input asp-for="CourseFees" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Payment Last Date</label>
+                    <input asp-for="PaymentLastDate"
+                           type="date"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Admission Status</label>
+                    <select asp-for="AdmissionConfirmed" class="form-control">
+                        <option value="false">Pending</option>
+                        <option value="true">Confirmed</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Result
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,397 @@
+﻿@model SymphonyLimitedE_project.Models.RegisterUser
+@{
+    ViewData["Title"] = "Create An Account";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+
+<!-- Advanced Form UI Styling Extensions (Perfect Course Theme Continuity) -->
+<style>
+    /* Section Header Banner */
+    .register_banner_sec {
+        background: linear-gradient(rgba(11, 16, 74, 0.85), rgba(11, 16, 74, 0.95)), url('/website/assets/img/bg/section-2.jpg');
+        background-size: cover;
+        background-position: center center;
+        padding: 80px 0;
+        text-align: center;
+        position: relative;
+    }
+
+    .register_banner_text h1 {
+        color: #fff;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .register_banner_text p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 16px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Registration Main Content Area */
+    .register_wrapper_sec {
+        background: #fafbfa;
+    }
+
+    /* Left Info Column Elements */
+    .register_info_box {
+        padding-right: 30px;
+    }
+
+        .register_info_box h2 {
+            font-size: 36px;
+            line-height: 46px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .register_info_box p {
+            font-size: 16px;
+            color: #4a5355;
+            margin-bottom: 30px;
+            line-height: 26px;
+        }
+
+    .register_benefits_list {
+        margin-bottom: 35px;
+    }
+
+        .register_benefits_list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            color: #4a5355;
+            margin-bottom: 18px;
+        }
+
+            .register_benefits_list li span.ti-check {
+                color: #525fe1;
+                background: rgba(82, 95, 225, 0.1);
+                padding: 6px;
+                border-radius: 50%;
+                font-weight: bold;
+                font-size: 12px;
+            }
+
+    /* Right Side Registration Form Card */
+    .register_form_card {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 6px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+        border: 1px solid #f0f0f0;
+        transition: all 0.4s ease;
+    }
+
+        .register_form_card:hover {
+            box-shadow: 0 20px 45px rgba(82, 95, 225, 0.08);
+            border-color: rgba(82, 95, 225, 0.1);
+        }
+
+        .register_form_card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+            .register_form_card h3::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 40px;
+                height: 3px;
+                background-color: #525fe1;
+                border-radius: 2px;
+            }
+
+    /* Premium Sleek Form Controls */
+    .custom_form_group {
+        position: relative;
+        margin-bottom: 22px;
+    }
+
+        .custom_form_group label {
+            font-family: "Jost", sans-serif;
+            font-weight: 500;
+            color: #0b104a;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .custom_form_group .form_input_wrapper {
+            position: relative;
+        }
+
+            .custom_form_group .form_input_wrapper i {
+                position: absolute;
+                left: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #a0a8aa;
+                font-size: 14px;
+                transition: color 0.3s ease;
+            }
+
+    .custom_form_field {
+        width: 100%;
+        height: 52px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        padding: 10px 16px 10px 45px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        color: #0b104a;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+        .custom_form_field:focus {
+            outline: none;
+            border-color: #525fe1;
+            box-shadow: 0 0 0 4px rgba(82, 95, 225, 0.1);
+            background: #fff;
+        }
+
+            .custom_form_field:focus + i {
+                color: #525fe1;
+            }
+
+    /* Form Utilities */
+    .form_checkbox_wrapper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+        .form_checkbox_wrapper input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #525fe1;
+            cursor: pointer;
+        }
+
+        .form_checkbox_wrapper label {
+            font-size: 14px;
+            color: #4a5355;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+            .form_checkbox_wrapper label a {
+                color: #525fe1;
+                font-weight: 500;
+            }
+
+                .form_checkbox_wrapper label a:hover {
+                    color: #f26b65;
+                }
+
+    .submit_btn_block {
+        width: 100%;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .form_card_footer {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 14px;
+        color: #4a5355;
+    }
+
+        .form_card_footer a {
+            color: #525fe1;
+            font-weight: 600;
+        }
+
+            .form_card_footer a:hover {
+                color: #f26b65;
+            }
+
+    /* Precise Responsive Media Queries */
+    @@media only screen and (max-width: 991px) {
+        .register_info_box {
+            margin-bottom: 50px;
+            padding-right: 0;
+        }
+
+        .register_banner_text h1 {
+            font-size: 34px;
+        }
+    }
+
+    @@media only screen and (max-width: 767px) {
+        .register_form_card {
+            padding: 30px 20px;
+        }
+
+        .register_banner_text h1 {
+            font-size: 28px;
+        }
+
+        .register_info_box h2 {
+            font-size: 28px;
+            line-height: 36px;
+        }
+    }
+</style>
+
+<!-- START HERO BANNER SECTION -->
+<section class="register_banner_sec">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="register_banner_text wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.1s">
+                    <h1>Join Symphony Institute</h1>
+                    <p>Create your student identity profile to instantly initialize structural learning environments and production sandbox labs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END HERO BANNER SECTION -->
+<!-- START REGISTRATION SYSTEM WRAPPER -->
+<section class="register_wrapper_sec section-padding">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Left Side Content Column: Information & Trust -->
+            <div class="col-lg-6 col-md-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s">
+                <div class="register_info_box">
+                    <h2>Unlock Enterprise-Grade Tech Competence Assets</h2>
+                    <p>Establishing an account initializes your structural interface with our learning paths, putting you directly in loop pipelines monitored by global system designers.</p>
+
+                    <ul class="register_benefits_list">
+                        <li>
+                            <span class="ti-check"></span>
+                            <div>
+                                <strong>Immediate Sandbox Access:</strong> Deploy active configurations safely within interactive code and networking database clusters.
+                            </div>
+                        </li>
+                        <li>
+                            <span class="ti-check"></span>
+                            <div>
+                                <strong>Professional Profile Mapping:</strong> Save your course progression indexes, exam completions, and code solution metrics.
+                            </div>
+                        </li>
+                        <li>
+                            <span class="ti-check"></span>
+                            <div>
+                                <strong>Cryptographic Tracking:</strong> Earn securely verifiable graduation document assets directly linkable to corporate recruiters.
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="single_tp p-0" style="background: transparent; box-shadow: none;">
+                        <p class="text-start">Need urgent support or experiencing cross-domain institutional issues? <br> Reach our admissions desk via the <strong><a href="contact.html" style="color: #525fe1;">Contact Portal</a></strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Content Column: Registration Card Component -->
+            <div class="col-lg-6 col-md-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.3s">
+                <div class="register_form_card">
+                    <h3>Account Registration</h3>
+
+                    <form asp-action="Register" method="post">
+
+                        @if (ViewBag.msg != null)
+                        {
+                            <div class="alert alert-danger">
+                                @ViewBag.msg
+                            </div>
+                        }
+
+                        <!-- Full Name -->
+                        <div class="custom_form_group">
+                            <label>Full Professional Name</label>
+                            <div class="form_input_wrapper">
+                                <input asp-for="UserName"
+                                       class="custom_form_field"
+                                       placeholder="e.g. John Doe"
+                                       required />
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="custom_form_group">
+                            <label>Corporate Email Address</label>
+                            <div class="form_input_wrapper">
+                                <input asp-for="UserEmail"
+                                       class="custom_form_field"
+                                       placeholder="name@example.com"
+                                       required />
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="custom_form_group">
+                            <label>Address</label>
+                            <div class="form_input_wrapper">
+                                <input asp-for="UserAddress"
+                                       class="custom_form_field"
+                                       placeholder="Enter Your Address"
+                                       required />
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="custom_form_group">
+                            <label>Password</label>
+                            <div class="form_input_wrapper">
+                                <input asp-for="UserPassword"
+                                       type="password"
+                                       class="custom_form_field"
+                                       placeholder="••••••••"
+                                       required />
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                        </div>
+
+                        <!-- Terms Checkbox -->
+                        <div class="form_checkbox_wrapper">
+                            <input type="checkbox" id="TermsAgree" required />
+                            <label for="TermsAgree">
+                                I accept the Terms of Service and Privacy Policy.
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn_one submit_btn_block">
+                            Initialize Account <i class="ti-arrow-top-right"></i>
+                        </button>
+
+                        <!-- Login Link -->
+                        <div class="form_card_footer">
+                            Already configured an account?
+                            <a asp-controller="Website" asp-action="Login">
+                                Log In Here
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- END REGISTRATION SYSTEM WRAPPER -->
+```

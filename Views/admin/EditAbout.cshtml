@@ -1,0 +1,65 @@
+﻿
+@{
+    ViewData["Title"] = "EditAbout";
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+@model SymphonyLimitedE_project.Models.AboutUs
+
+@{
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>Edit About Us</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <input type="hidden" asp-for="AboutID" />
+
+                <div class="mb-3">
+                    <label>Institute Title</label>
+                    <input asp-for="Title" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Description</label>
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="5"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Mission</label>
+                    <textarea asp-for="Mission"
+                              class="form-control"
+                              rows="4"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Vision</label>
+                    <textarea asp-for="Vision"
+                              class="form-control"
+                              rows="4"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Update About Us
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+

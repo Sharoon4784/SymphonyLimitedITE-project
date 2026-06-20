@@ -1,0 +1,59 @@
+﻿@model List<SymphonyLimitedE_project.Models.EntranceExam>
+
+@{
+    ViewData["Title"] = "Entrance Examination";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2>Upcoming Entrance Examinations</h2>
+            <p>
+                Check the latest entrance examination schedule and application fee details.
+            </p>
+        </div>
+
+        <div class="row">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+
+                    <div class="card shadow h-100">
+
+                        <div class="card-body">
+
+                            <h4 class="text-primary">
+                                @item.CourseName
+                            </h4>
+
+                            <hr />
+
+                            <p>
+                                <strong>Exam Date:</strong><br />
+                                @item.ExamDate.ToString("dd MMMM yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Entrance Exam Fee:</strong><br />
+                                $ @item.ExamFee
+                            </p>
+
+                            <p>
+                                <strong>Information:</strong><br />
+                                @item.Description
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,140 @@
+﻿
+@{
+    ViewData["Title"] = "ResultDetails";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+@model SymphonyLimitedE_project.Models.Result
+
+@{
+    ViewData["Title"] = "Result Details";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            <h2>Entrance Examination Result</h2>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.ResultStatus == "Fail")
+            {
+                <div class="alert alert-danger text-center">
+                    <h4>Result Status : FAIL</h4>
+                    <p>
+                        Unfortunately, you have not qualified for admission.
+                        Please contact the institute for further guidance.
+                    </p>
+                </div>
+
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th width="35%">Roll Number</th>
+                        <td>@Model.RollNumber</td>
+                    </tr>
+
+                    <tr>
+                        <th>Student Name</th>
+                        <td>@Model.StudentName</td>
+                    </tr>
+
+                    <tr>
+                        <th>Marks Obtained</th>
+                        <td>@Model.Marks</td>
+                    </tr>
+
+                    <tr>
+                        <th>Result Status</th>
+                        <td>@Model.ResultStatus</td>
+                    </tr>
+
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-success text-center">
+                    <h4>Congratulations!</h4>
+                    <p>You have successfully qualified the entrance examination.</p>
+                </div>
+
+                <table class="table table-bordered table-striped">
+
+                    <tr>
+                        <th width="35%">Roll Number</th>
+                        <td>@Model.RollNumber</td>
+                    </tr>
+
+                    <tr>
+                        <th>Student Name</th>
+                        <td>@Model.StudentName</td>
+                    </tr>
+
+                    <tr>
+                        <th>Marks Obtained</th>
+                        <td>@Model.Marks</td>
+                    </tr>
+
+                    <tr>
+                        <th>Result Status</th>
+                        <td>@Model.ResultStatus</td>
+                    </tr>
+
+                    <tr>
+                        <th>Class Status</th>
+                        <td>@Model.ClassAssigned</td>
+                    </tr>
+
+                    <tr>
+                        <th>Course Fees</th>
+                        <td>$ @Model.CourseFees</td>
+                    </tr>
+
+                    <tr>
+                        <th>Last Date For Payment</th>
+                        <td>
+                            @(Model.PaymentLastDate.HasValue
+                                ? Model.PaymentLastDate.Value.ToString("dd-MM-yyyy")
+                                : "N/A")
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Admission Status</th>
+                        <td>
+                            @(Model.AdmissionConfirmed ? "Confirmed" : "Pending")
+                        </td>
+                    </tr>
+
+                </table>
+
+                @if (!Model.AdmissionConfirmed)
+                {
+                    <div class="alert alert-warning">
+                        <strong>Important:</strong>
+                        Your seat is not yet confirmed. Please complete your admission fee payment before the last date to confirm your admission.
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info">
+                        Your admission has been confirmed successfully. Please check the website regularly for class schedules and further updates.
+                    </div>
+                }
+            }
+
+            <div class="text-center mt-4">
+                <a asp-controller="Website"
+                       asp-action="Result"
+                       class="btn btn-primary">
+                    Back to Result Search
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

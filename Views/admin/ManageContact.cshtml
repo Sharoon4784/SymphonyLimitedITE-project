@@ -1,0 +1,73 @@
+﻿@model List<SymphonyLimitedE_project.Models.ContactUs>
+
+@{
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h3 class="float-start">
+                Contact Information
+            </h3>
+
+            <a asp-action="AddContact"
+                   class="btn btn-primary float-end">
+                Add New Branch
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Branch</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th width="180">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.BranchName</td>
+                            <td>@item.Address</td>
+                            <td>@item.PhoneNumber</td>
+                            <td>@item.Email</td>
+
+                            <td>
+                                <a asp-action="EditContact"
+                                       asp-route-id="@item.ContactID"
+                                       class="btn btn-success btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-action="DeleteContact"
+                                       asp-route-id="@item.ContactID"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Delete this branch?')">
+                                    Delete
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,59 @@
+﻿@model SymphonyLimitedE_project.Models.EntranceExam
+
+@{
+    ViewData["Title"] = "Edit Entrance Exam";
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3>Edit Entrance Examination</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label>Course Name</label>
+                    <input asp-for="CourseName"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Exam Date</label>
+                    <input asp-for="ExamDate"
+                           type="date"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Entrance Exam Fee ($)</label>
+                    <input asp-for="ExamFee"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Description</label>
+                    <textarea asp-for="Description"
+                              rows="4"
+                              class="form-control"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Update Exam
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

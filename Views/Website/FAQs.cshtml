@@ -1,0 +1,77 @@
+﻿@model List<SymphonyLimitedE_project.Models.FAQs>
+
+@{
+    ViewData["Title"] = "FAQs";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background-color: #f4f6f9;
+        padding: 40px 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+        font-size: 36px;
+    }
+
+    .faq-item {
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-left: 5px solid #3498db;
+        border-radius: 8px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .faq-item h2 {
+            color: #2980b9;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .faq-item p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+</style>
+
+<div class="container">
+
+    <h1>Frequently Asked Questions</h1>
+
+    @foreach (var item in Model)
+    {
+        <div class="faq-item">
+
+            <h2>@item.Question</h2>
+
+            <p>
+                @item.Answer
+            </p>
+
+        </div>
+    }
+
+</div>

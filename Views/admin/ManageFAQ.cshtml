@@ -1,0 +1,50 @@
+﻿
+@{
+    ViewData["Title"] = "ManageFAQ";
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+@model List<SymphonyLimitedE_project.Models.FAQs>
+
+<h2>Manage FAQs</h2>
+
+<p>
+    <a asp-action="AddFAQ" class="btn btn-primary">
+        Add FAQ
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <tr>
+        <th>ID</th>
+        <th>Question</th>
+        <th>Answer</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.FAQID</td>
+            <td>@item.Question</td>
+            <td>@item.Answer</td>
+
+            <td>
+                <a asp-action="EditFAQ"
+                       asp-route-id="@item.FAQID"
+                       class="btn btn-success">
+                    Edit
+                </a>
+
+                <a asp-action="DeleteFAQ"
+                       asp-route-id="@item.FAQID"
+                       class="btn btn-danger">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>
+

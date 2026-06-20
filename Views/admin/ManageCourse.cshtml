@@ -1,0 +1,80 @@
+﻿@model List<SymphonyLimitedE_project.Models.Course>
+
+@{
+    ViewData["Title"] = "ManageCourse";
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h3 class="float-start">
+                Course Management
+            </h3>
+
+            <a asp-action="AddCourse"
+                   class="btn btn-primary float-end">
+                Add New Course
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Image</th>
+                        <th>Course Name</th>
+                        <th>Description</th>
+                        <th>Topics</th>
+                        <th width="180">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <img src="~/website/assets/img/course/@item.CourseImage"
+                                     width="80" />
+                            </td>
+
+                            <td>@item.CourseName</td>
+                            <td>@item.CourseDescription</td>
+                            <td>@item.TopicsCovered</td>
+
+                            <td>
+                                <a asp-action="EditCourse"
+                                       asp-route-id="@item.CourseId"
+                                       class="btn btn-success btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-action="DeleteCourse"
+                                       asp-route-id="@item.CourseId"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Delete this course?')">
+                                    Delete
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+

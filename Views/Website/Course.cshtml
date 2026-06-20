@@ -1,0 +1,124 @@
+﻿@model List<SymphonyLimitedE_project.Models.Course>
+
+@{
+    ViewData["Title"] = "Course";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+
+<style>
+    body {
+        background: #f4f6f9;
+    }
+
+    header {
+        background: #0d6efd;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    .courses-section {
+        width: 90%;
+        margin: auto;
+        margin-bottom: 40px;
+    }
+
+        .courses-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+    .course-container {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 25px;
+    }
+
+    .course-card {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        transition: .3s;
+    }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .course-card h3 {
+            margin-top: 15px;
+            color: #0d6efd;
+        }
+
+        .course-card p {
+            color: #555;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+    .topic-box {
+        background: #eef5ff;
+        padding: 8px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        font-size: 13px;
+    }
+
+    .course-card button {
+        background: #0d6efd;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 5px;
+    }
+
+        .course-card button:hover {
+            background: #084298;
+        }
+</style>
+
+<header>
+    <h1>Symphony Institute - Courses</h1>
+</header>
+
+<section class="courses-section">
+
+    <h2>Our Training Programs</h2>
+
+    <div class="course-container">
+
+        @foreach (var item in Model)
+        {
+            <div class="course-card">
+
+                <img src="~/website/assets/img/course/@item.CourseImage"
+                     alt="@item.CourseName" />
+
+                <h3>@item.CourseName</h3>
+
+                <p>@item.CourseDescription</p>
+
+                <div class="topic-box">
+                    <strong>Topics Covered:</strong><br />
+                    @item.TopicsCovered
+                </div>
+
+               
+
+            </div>
+        }
+
+    </div>
+
+</section>

@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewData["Title"] = "Result";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Entrance Examination Result</h2>
+
+    <form method="post">
+
+        <div class="mb-3">
+            <label>Enter Roll Number</label>
+            <input type="text"
+                   name="RollNumber"
+                   class="form-control" />
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Search Result
+        </button>
+
+    </form>
+
+    <h5 class="text-danger mt-3">
+        @ViewBag.msg
+    </h5>
+
+</div>
+

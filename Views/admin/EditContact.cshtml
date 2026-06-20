@@ -1,0 +1,55 @@
+﻿@model SymphonyLimitedE_project.Models.ContactUs
+
+@{
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3>Edit Branch Information</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <input type="hidden" asp-for="ContactID" />
+
+                <div class="mb-3">
+                    <label>Branch Name</label>
+                    <input asp-for="BranchName"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Address</label>
+                    <textarea asp-for="Address"
+                              class="form-control"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Phone Number</label>
+                    <input asp-for="PhoneNumber"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input asp-for="Email"
+                           class="form-control" />
+                </div>
+
+                <button class="btn btn-success">
+                    Update
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

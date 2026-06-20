@@ -1,0 +1,58 @@
+﻿@model SymphonyLimitedE_project.Models.Course
+
+@{
+    ViewData["Title"] = "EditCourse";
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3>Edit Course</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <input type="hidden" asp-for="CourseId" />
+
+                <div class="mb-3">
+                    <label>Course Name</label>
+                    <input asp-for="CourseName"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Description</label>
+                    <textarea asp-for="CourseDescription"
+                              class="form-control"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Topics Covered</label>
+                    <textarea asp-for="TopicsCovered"
+                              class="form-control"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Image Name</label>
+                    <input asp-for="CourseImage"
+                           class="form-control" />
+                </div>
+
+                <button class="btn btn-success">
+                    Update Course
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+

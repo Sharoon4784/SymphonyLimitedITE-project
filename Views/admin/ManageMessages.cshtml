@@ -1,0 +1,42 @@
+﻿@model List<SymphonyLimitedE_project.Models.ContactMessage>
+
+@{
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h3>Contact Form Messages</h3>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Email</td>
+                        <td>@item.Subject</td>
+                        <td>@item.Message</td>
+                    </tr>
+                }
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,75 @@
+﻿
+@{
+    ViewData["Title"] = "ManageResults";
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+@model List<SymphonyLimitedE_project.Models.Result>
+
+@{
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Manage Results</h2>
+
+        <a asp-action="ExportResults"
+               class="btn btn-success">
+            Export Excel
+        </a>
+
+        <a asp-action="AddResult"
+               class="btn btn-primary">
+            Add Result
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Marks</th>
+                <th>Status</th>
+                <th>Class</th>
+                <th>Admission</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.RollNumber</td>
+                    <td>@item.StudentName</td>
+                    <td>@item.Marks</td>
+                    <td>@item.ResultStatus</td>
+                    <td>@item.ClassAssigned</td>
+                    <td>
+                        @(item.AdmissionConfirmed ? "Confirmed" : "Pending")
+                    </td>
+                    <td>
+                        <a asp-action="EditResult"
+                               asp-route-id="@item.ResultID"
+                               class="btn btn-success btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="DeleteResult"
+                               asp-route-id="@item.ResultID"
+                               class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>
+

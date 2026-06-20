@@ -1,0 +1,74 @@
+﻿@model List<SymphonyLimitedE_project.Models.EntranceExam>
+
+@{
+    ViewData["Title"] = "Entrance Exams";
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header py-3">
+            <h4 class="m-0 font-weight-bold text-primary">
+                Entrance Examination Management
+            </h4>
+
+            <a asp-action="AddExam"
+                   class="btn btn-primary btn-sm float-end">
+                Add New Exam
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Course</th>
+                        <th>Exam Date</th>
+                        <th>Exam Fee</th>
+                        <th>Description</th>
+                        <th width="170">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.CourseName</td>
+                            <td>@item.ExamDate.ToString("dd-MM-yyyy")</td>
+                            <td>$ @item.ExamFee</td>
+                            <td>@item.Description</td>
+
+                            <td>
+                                <a asp-action="EditExam"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-success btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-action="DeleteExam"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Delete this entrance exam?')">
+                                    Delete
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

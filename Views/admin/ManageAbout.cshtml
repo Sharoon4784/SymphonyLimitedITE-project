@@ -1,0 +1,57 @@
+﻿@model List<SymphonyLimitedE_project.Models.AboutUs>
+
+@{
+    Layout = "~/Views/Shared/adminlayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>Manage About Us</h3>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Institute</th>
+                        <th>Description</th>
+                        <th>Mission</th>
+                        <th>Vision</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Title</td>
+                            <td>@item.Description</td>
+                            <td>@item.Mission</td>
+                            <td>@item.Vision</td>
+
+                            <td>
+                                <a asp-action="EditAbout"
+                                       asp-route-id="@item.AboutID"
+                                       class="btn btn-success btn-sm">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

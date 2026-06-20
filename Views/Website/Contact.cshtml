@@ -1,0 +1,186 @@
+﻿@model List<SymphonyLimitedE_project.Models.ContactUs>
+
+@{
+    ViewData["Title"] = "Contact Us";
+    Layout = "~/Views/Shared/websitelayout.cshtml";
+}
+
+<style>
+    body {
+        background: #f4f6f9;
+    }
+
+    .page-header {
+        background: #0d6efd;
+        color: white;
+        text-align: center;
+        padding: 25px;
+        margin-bottom: 35px;
+    }
+
+    .contact-section {
+        width: 90%;
+        margin: auto;
+        margin-bottom: 40px;
+    }
+
+    .branch-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,.1);
+        margin-bottom: 25px;
+    }
+
+        .branch-card h3 {
+            color: #0d6efd;
+        }
+
+    .contact-form {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,.1);
+        margin-top: 35px;
+    }
+
+        .contact-form h2,
+        .map-section h2 {
+            color: #0d6efd;
+            margin-bottom: 20px;
+        }
+
+    .map-section {
+        margin-top: 40px;
+    }
+</style>
+
+<div class="page-header">
+    <h1>Contact Symphony Institute</h1>
+    <p>Visit our training centre or contact us for admission and course guidance.</p>
+</div>
+
+<div class="contact-section">
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 mb-4">
+
+                <div class="branch-card">
+
+                    <h3>@item.BranchName</h3>
+                    <hr />
+
+                    <p>
+                        <strong>Address:</strong><br />
+                        @item.Address
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong><br />
+                        @item.PhoneNumber
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong><br />
+                        @item.Email
+                    </p>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <!-- Contact Form -->
+
+    <div class="contact-form">
+
+        <h2>Send Us a Message</h2>
+
+        @if (ViewBag.msg != null)
+        {
+            <div class="alert alert-success">
+                @ViewBag.msg
+            </div>
+        }
+
+        <form asp-action="Contact" method="post">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        Full Name
+                    </label>
+                    <input type="text"
+                           name="Name"
+                           class="form-control"
+                           placeholder="Enter Your Full Name"
+                           required />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        Email Address
+                    </label>
+                    <input type="email"
+                           name="Email"
+                           class="form-control"
+                           placeholder="Enter Your Email"
+                           required />
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Subject
+                </label>
+                <input type="text"
+                       name="Subject"
+                       class="form-control"
+                       placeholder="Enter Subject"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Message
+                </label>
+                <textarea name="Message"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Write Your Message Here..."
+                          required></textarea>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary px-4">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Google Map -->
+
+    <div class="map-section">
+
+        <h2>Find Us on Map</h2>
+
+        <iframe src="https://www.google.com/maps?q=Aptech+Garden+Center+Karachi&output=embed"
+                width="100%"
+                height="350"
+                style="border:0; border-radius:10px;"
+                allowfullscreen=""
+                loading="lazy">
+        </iframe>
+
+    </div>
+
+</div>
